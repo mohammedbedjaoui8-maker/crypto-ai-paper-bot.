@@ -44,7 +44,7 @@ def tableau_de_bord():
                 "eur_24h_change", 0
             )
 
-                if "portefeuille" not in st.session_state:
+        if "portefeuille" not in st.session_state:
             st.session_state.portefeuille = nouveau_portefeuille()
 
         portefeuille = st.session_state.portefeuille
