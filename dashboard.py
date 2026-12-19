@@ -2,7 +2,7 @@
 import streamlit as st
 import requests
 from datetime import datetime
-
+from trading_engine import nouveau_portefeuille, executer_trading, valeur_portefeuille
 st.set_page_config(
     page_title="Crypto AI Bot",
     page_icon="₿",
