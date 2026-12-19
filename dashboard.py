@@ -44,26 +44,27 @@ def tableau_de_bord():
                 "eur_24h_change", 0
             )
 
-        if "base_prices" not in st.session_state:
-            st.session_state.base_prices = prices.copy()
+                if "portefeuille" not in st.session_state:
+            st.session_state.portefeuille = nouveau_portefeuille()
 
-        if "capital_initial" not in st.session_state:
-            st.session_state.capital_initial = 50.0
+        portefeuille = st.session_state.portefeuille
 
-        capital_initial = st.session_state.capital_initial
-        investissement = capital_initial / 3
+        portefeuille = executer_trading(
+            portefeuille,
+            prices,
+            changes
+        )
 
-        capital_actuel = 0
+        st.session_state.portefeuille = portefeuille
+
+        capital_actuel = valeur_portefeuille(
+            portefeuille,
+            prices
+        )
+
+        gains = capital_actuel - 50.0
 
         st.subheader("💰 Capital virtuel")
-
-        for symbol in cryptos:
-            base = st.session_state.base_prices[symbol]
-            capital_actuel += investissement * (
-                prices[symbol] / base
-            )
-
-        gains = capital_actuel - capital_initial
 
         st.metric(
             "Capital actuel",
@@ -73,8 +74,7 @@ def tableau_de_bord():
 
         st.metric(
             "Gains / pertes",
-            f"{gains:+.2f} €",
-            f"{(gains / capital_initial) * 100:+.2f}%"
+            f"{gains:+.2f} €"
         )
 
         st.subheader("📊 Analyse du marché")
